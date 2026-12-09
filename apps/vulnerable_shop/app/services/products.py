@@ -5,9 +5,9 @@ def list_products() -> list[dict]:
     ]
     return data
 
-def get_product_by_id(id:int) -> dict[str, str | int] | None:
+def get_product_by_id(product_id:int) -> dict[str, str | int] | None:
     products = list_products()
     for product in products:
-        if product["id"] == id:
+        if product["id"] == product_id:
             return product
     return None 

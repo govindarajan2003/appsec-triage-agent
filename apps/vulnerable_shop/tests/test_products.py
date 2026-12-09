@@ -33,3 +33,18 @@ def test_get_product_service_missing():
 def test_get_invalid_product_id():
     response = client.get("/products/abc")
     assert response.status_code == 422
+
+def test_product_id_zero():
+    response = client.get("/products/0")
+    assert response.status_code == 422
+
+def test_product_id_negative():
+    response = client.get("/products/-1")
+    assert response.status_code == 422
+
+def test_missing_product_error_detail():
+    response = client.get("/products/9999")
+    assert response.status_code == 404
+    assert response.json() == {
+        "detail": "Product with id 9999 not found"
+    }
